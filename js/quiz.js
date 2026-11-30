@@ -131,7 +131,7 @@
   }
 
   /* --- отрисовка задачи --- */
-  function renderTask(task, num) {
+  function renderTask(task, num, root) {
     var card = el('article', 'task' + (state.ok[task.id] ? ' done ok' : ''));
     card.id = 'task-' + task.id;
 
@@ -167,6 +167,7 @@
 
     var order = buildBody(task, body);
     var restore = !!state.ok[task.id];
+    root.appendChild(card);
 
     /* --- проверка --- */
     function check() {
@@ -304,6 +305,6 @@
   /* --- рендер всех --- */
   var root = $('#tasks');
   if (root) {
-    data.tasks.forEach(function (t, i) { renderTask(t, i + 1); });
+    data.tasks.forEach(function (t, i) { renderTask(t, i + 1, root); });
   }
 })();
