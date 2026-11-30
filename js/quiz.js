@@ -173,7 +173,12 @@
     function check() {
       if (card.classList.contains('done')) return;
       var ok = false;
-      if (task.type === 'checkbox') {
+      if (task.type === 'radio') {
+        var selR = $$('.opt', card).filter(function (r) { return $('input', r).checked; })[0];
+        if (!selR) { wrong(); return; }
+        ok = selR.dataset.correct === '1';
+        if (ok) selR.classList.add('was-correct');
+      } else if (task.type === 'checkbox') {
         var sel0 = $$('.opt', card).filter(function (r) { return $('input', r).checked; });
         if (!sel0.length) { wrong(); return; }
         ok = $$('.opt', card).every(function (r) {
