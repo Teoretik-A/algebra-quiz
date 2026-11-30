@@ -1,14 +1,14 @@
 /* Список лекций курса «Алгебраические структуры».
    ready: true — страница с задачами готова; false — ещё заполняется. */
 window.ASQ_LECTURES = [
-  { num: 1,  file: 'pages/l01.html', title: 'Лекция 1',  topics: [], ready: false },
-  { num: 2,  file: 'pages/l02.html', title: 'Лекция 2',  topics: [], ready: false },
-  { num: 3,  file: 'pages/l03.html', title: 'Лекция 3',  topics: [], ready: false },
-  { num: 4,  file: 'pages/l04.html', title: 'Лекция 4',  topics: [], ready: false },
-  { num: 5,  file: 'pages/l05.html', title: 'Лекция 5',  topics: [], ready: false },
-  { num: 6,  file: 'pages/l06.html', title: 'Лекция 6',  topics: [], ready: false },
-  { num: 7,  file: 'pages/l07.html', title: 'Лекция 7',  topics: [], ready: false },
-  { num: 8,  file: 'pages/l08.html', title: 'Лекция 8',  topics: [], ready: false },
-  { num: 9,  file: 'pages/l09.html', title: 'Лекция 9',  topics: [], ready: false },
+  { num: 1,  file: 'pages/l01.html', title: 'Операции, магмы, моноиды, группы', topics: ['N-арные операции', 'магма', 'моноид', 'группа', 'гомоморфизм'], ready: true },
+  { num: 2,  file: 'pages/l02.html', title: 'Группы, кольца, поля, модули', topics: ['абелева группа', 'кольцо', 'a·0 = 0', 'поле', 'модули', 'морфизмы'], ready: true },
+  { num: 3,  file: 'pages/l03.html', title: 'Гомоморфизм, изоморфизм и эквивалентность', topics: ['гомоморфизм колец', 'exp и ln', 'σ: n↦−n', 'ℤ₄ ≇ ℤ₂×ℤ₂', 'отношения эквив.'], ready: true },
+  { num: 4,  file: 'pages/l04.html', title: 'Группы: Aut, End, перестановки, факторы', topics: ['Aut(A)/End(A)', 'Sₙ, |Sₙ| = n!', 'группы Ли', 'ker и im', 'нормальная подгруппа'], ready: true },
+  { num: 5,  file: 'pages/l05.html', title: 'Факторы: подгруппы и фактор-группы', topics: ['подгруппа', '3 определения нормальности', 'фактор-группа G/N', 'ℤ/2ℤ', 'G/ker(φ) ≅ Im φ'], ready: true },
+  { num: 6,  file: 'pages/l06.html', title: 'Порождающие, граф Кэли, свободные группы', topics: ['⟨S⟩', 'НОД', 'граф Кэли', 'свободная группа', 'Free ⊣ Forget'], ready: true },
+  { num: 7,  file: 'pages/l07.html', title: 'Идеалы, кольца главных идеалов и КТО', topics: ['идеал', '(a) главный', 'НОК/НОД идеалов', 'Китайская теорема', 'ℝ[ε]/(ε²+1) ≅ ℂ'], ready: true },
+  { num: 8,  file: 'pages/l08.html', title: 'Простые и максимальные идеалы, алгебраическая геометрия', topics: ['область целостности', 'простой идеал', 'максимальный идеал', 'Var/Ideal', 'Nullstellensatz', 'Spec'], ready: true },
+  { num: 9,  file: 'pages/l09.html', title: 'Модули и K[x]-модули', topics: ['аксиомы модуля', 'идеал как модуль', 'K[x]-модуль ↔ оператор', 'xy = yx ⇔ AB = BA', 'порождающие'], ready: true },
   { num: 10, file: 'pages/l10.html', title: 'Размерность, внешняя алгебра, определитель', topics: ['размерность', 'базис', 'внешняя алгебра Λ(V)', 'определитель'], ready: true }
 ];
