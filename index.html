@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёр — Алгебраические структуры</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3EΣ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="sigma">Σ</span>Алгебраические структуры</a>
+      <nav class="tabs" id="tabs"></nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <h1>Тренажёр по курсу</h1>
+      <p>Задачи по конспектам лекций (доска tldraw «Алгебраические структуры»). Выбирай лекцию, решай простые задачи и следи за прогрессом — он сохраняется в браузере.</p>
+      <div class="hero-meta">
+        <span class="pill">🎵 10 лекций</span>
+        <span class="pill" id="pill-total-tasks">…</span>
+        <a class="pill" href="https://www.tldraw.com/f/zU5owWUTlsyhx9pVZ8EbI" target="_blank" rel="noopener">📄 источник (tldraw)</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">Лекции</h2>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <footer class="footer">
+    Статический сайт под GitHub Pages · прогресс хранится только в localStorage твоего браузера
+  </footer>
+
+  <script src="data/lectures.js"></script>
+  <script>
+    (function () {
+      // вкладки
+      var tabs = document.getElementById('tabs');
+      var html = '<a href="index.html" class="active">Обзор</a>';
+      window.ASQ_LECTURES.forEach(function (l) {
+        html += '<a href="' + l.file + '">Л' + l.num + '</a>';
+      });
+      tabs.innerHTML = html;
+
+      // карточки + прогресс
+      function progressOf(num) {
+        try {
+          var s = JSON.parse(localStorage.getItem('asq:state:v1:l' + num) || '{}');
+          if (!s || !s.total) return null;
+          return { solved: Object.keys(s.ok || {}).length, total: s.total };
+        } catch (e) { return null; }
+      }
+      var cards = document.getElementById('cards');
+      var realCount = 0;
+      window.ASQ_LECTURES.forEach(function (l) {
+        var a = document.createElement('a');
+        a.className = 'card';
+        a.href = l.ready ? l.file : '#';
+        a.style.color = 'inherit';
+        a.style.textDecoration = 'none';
+        var topics = (l.ready && l.topics.length)
+          ? l.topics.map(function (t) { return '<span>· ' + t + '</span>'; }).join('')
+          : '<span>· задачи в пути…</span>';
+        var p = progressOf(l.num);
+        var prog = p
+          ? '<div class="card-foot"><div class="progressbar"><div style="width:' + Math.round(100 * p.solved / p.total) + '%"></div></div><span class="progress-label">' + p.solved + '/' + p.total + '</span></div>'
+          : '<div class="card-foot"><span class="progress-label">' + (l.ready ? '0 решено' : 'скоро') + '</span></div>';
+        a.innerHTML =
+          '<span class="card-num">Лекция ' + l.num + (l.ready ? '' : ' · готовится') + '</span>' +
+          '<h3>' + l.title + '</h3>' +
+          '<p class="card-topics">' + topics + '</p>' + prog;
+        if (!l.ready) { a.style.opacity = '.6'; a.onclick = function (e) { e.preventDefault(); }; }
+        else realCount++;
+        cards.appendChild(a);
+      });
+      document.getElementById('pill-total-tasks').textContent = realCount + ' лекций с задачами';
+    })();
+  </script>
+</body>
+</html>
