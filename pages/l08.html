@@ -33,7 +33,52 @@
     <details class="consp">
       <summary>Краткий конспект лекции</summary>
       <div class="consp-body">
-        <ul>
+        <div class="lecture-summary">
+          <section class="summary-section">
+            <h2>Идеалы в факторкольцах</h2>
+            <p>Идеалам кольца \(A/I\) взаимно однозначно соответствуют идеалы \(J\trianglelefteq A\), содержащие \(I\). Соответствие задаётся формулами</p>
+            \[
+              J\longmapsto J/I,\qquad J'\longmapsto\varphi^{-1}(J'),
+            \]
+            <p>где \(\varphi\colon A\to A/I\) — факторотображение. В частности,</p>
+            \[
+              (A/I)/((I+J)/I)\cong A/(I+J).
+            \]
+          </section>
+          <section class="summary-section">
+            <h2>Области целостности, простые и максимальные идеалы</h2>
+            <p>Кольцо является <strong>областью целостности</strong>, если в нём нет делителей нуля. Поле всегда является областью целостности.</p>
+            <div class="property-grid">
+              <div><strong>Простой идеал \(\mathfrak p\)</strong><br>\(A/\mathfrak p\) — область целостности; равносильно: \(ab\in\mathfrak p\Rightarrow a\in\mathfrak p\) или \(b\in\mathfrak p\).</div>
+              <div><strong>Максимальный идеал \(\mathfrak m\)</strong><br>\(A/\mathfrak m\) — поле. Каждый максимальный идеал прост.</div>
+            </div>
+            <p>Например, \((p)\trianglelefteq\mathbb Z\) при простом \(p\) — одновременно простой и максимальный идеал.</p>
+          </section>
+          <section class="summary-section">
+            <h2>Спектр и алгебраическая геометрия</h2>
+            <p>Спектр кольца — множество его простых идеалов:</p>
+            \[
+              \operatorname{Spec}(A)=\{\mathfrak p\trianglelefteq A\mid\mathfrak p\ \text{прост} \}.
+            \]
+            <p>Для \(R=K[x_1,\ldots,x_n]\) идеал задаёт множество общих нулей \(\operatorname{Var}(I)\), а множество точек \(S\) задаёт идеал всех функций, обращающихся на нём в нуль, \(\operatorname{Ideal}(S)\). Включения обращаются:</p>
+            \[
+              I\subseteq J\Rightarrow\operatorname{Var}(J)\subseteq\operatorname{Var}(I).
+            \]
+          </section>
+          <section class="summary-section">
+            <h2>Радикал и Nullstellensatz</h2>
+            <p>Радикал идеала</p>
+            \[
+              \sqrt I=\{x\in A\mid x^n\in I\ \text{для некоторого}\ n\ge1\}
+            \]
+            <p>содержит элементы, некоторая степень которых лежит в \(I\). Если поле \(K\) алгебраически замкнуто, то</p>
+            \[
+              \operatorname{Ideal}(\operatorname{Var}(I))=\sqrt I.
+            \]
+            <p>Алгебраическое множество неприводимо тогда и только тогда, когда оно имеет вид \(\operatorname{Var}(\mathfrak p)\) для простого идеала \(\mathfrak p\).</p>
+          </section>
+        </div>
+        <ul class="legacy-summary">
           <li><b>Операции над идеалами.</b> Для \( I, J \trianglelefteq A \) определены сумма \( I+J \), пересечение \( I ∩ J \) и произведение \( I \cdot J = \{ a_1 b_1 + \cdots + a_n b_n \mid a_i \in I,\ b_i \in J,\ n \in \mathbb{N} \} \) — именно суммы произведений, а не просто элементы вида \( a \cdot b \). Если \( I+J = A \), то \( I ∩ J = I \cdot J \) и \( A/(I \cdot J) \cong A/I \times A/J \) (Китайская теорема).</li>
           <li><b>Соответствие идеалов.</b> Для \( I \trianglelefteq A \) и \( \varphi\colon A \to A/I,\ a \mapsto [a] \): идеалы кольца \( A/I \) ↔ идеалы \( J \trianglelefteq A \) с \( J \supseteq I \). В одну сторону \( \varphi(J) = \{ [x] \mid x \in J \} \trianglelefteq A/I \), в другую — \( \varphi^{-1}(J') = \{ x \in A \mid \varphi(x) \in J' \} \trianglelefteq A \).</li>
           <li><b>Упр. (третья теорема об изоморфизме).</b> \( I, J \trianglelefteq A \), \( \varphi\colon A \to A/I \): \( (A/I)/\varphi(J) \cong A/(I+J) \), где \( \varphi(J) = (I+J)/I \). Векторная аналогия: \( (V/K)/E \cong V/(K+E) \).</li>
@@ -47,7 +92,7 @@
           <li><b>Неприводимость.</b> Алг. множество \( S \) неприводимо, если нельзя разбить его \( S = S_1 ∪ S_2 \) в объединение меньших алг. множеств. Крест \( \{ (x, ± x) \} = \operatorname{Var}((x^2 - y^2)) \) приводим: \( \operatorname{Var}((x-y)) ∪ \operatorname{Var}((x+y)) \). Утв: \( S \) неприводимо ⇔ \( S = \operatorname{Var}(p) \) для простого \( p \trianglelefteq A \).</li>
         </ul>
         <div class="consp-link">
-          <a href="../assets/lecture08.png" target="_blank" rel="noopener">Оригинал доски (PNG)</a>
+          <a href="../assets/lecture08.png" target="_blank" rel="noopener">Запись лекции (PNG)</a>
         </div>
       </div>
     </details>
@@ -55,8 +100,8 @@
     <div class="tasks-head" id="tasks-head"></div>
     <div id="tasks"></div>
 
-    <script id="ex-data" type="application/json">
-    {
+<script id="ex-data" type="application/json">
+{
   "num": 8,
   "title": "Простые и максимальные идеалы, алгебраическая геометрия",
   "tasks": [
@@ -84,7 +129,7 @@
     {
       "id": "q2",
       "type": "radio",
-      "q": "Утверждение с доски: поле ⇒ о.ц. Какое рассуждение это доказывает?",
+      "q": "Утверждение: поле ⇒ о.ц. Какое рассуждение это доказывает?",
       "options": [
         {
           "t": "Если \\( x \\cdot y = 0 \\) и \\( x \\neq 0 \\), то \\( x \\) обратим: \\( y = x^{-1} \\cdot (x \\cdot y) = x^{-1} \\cdot 0 = 0 \\) — делителей нуля нет",
@@ -105,7 +150,7 @@
     {
       "id": "q3",
       "type": "radio",
-      "q": "По определению с доски: идеал \\( I \\trianglelefteq A \\) — простой, если…?",
+      "q": "По определению: идеал \\( I \\trianglelefteq A \\) — простой, если…?",
       "options": [
         {
           "t": "Факторкольцо \\( A/I \\) — область целостности",
@@ -126,7 +171,7 @@
     {
       "id": "q4",
       "type": "radio",
-      "q": "Утв. с доски: в \\( \\mathbb{Z} \\) идеалы \\( (p) \\) с простым \\( p \\) максимальны. Пусть \\( I = (m) ⊋ (p) \\). Как рассуждение завершает доказательство?",
+      "q": "Утв.: в \\( \\mathbb{Z} \\) идеалы \\( (p) \\) с простым \\( p \\) максимальны. Пусть \\( I = (m) ⊋ (p) \\). Как рассуждение завершает доказательство?",
       "options": [
         {
           "t": "\\( p \\in (m) \\Rightarrow p = k \\cdot m \\); у простого \\( p \\) делители \\( ± 1 \\) и \\( ± p \\): либо \\( m = ± 1 \\) и \\( (m) = \\mathbb{Z} \\), либо \\( m = ± p \\) и \\( (m) = (p) \\) — противоречие. Промежуточных идеалов нет",
@@ -147,7 +192,7 @@
     {
       "id": "q5",
       "type": "radio",
-      "q": "Лемма (Nullstellensatz) с доски: \\( K \\) — алгебраически замкнутое поле, \\( I \\trianglelefteq K[x_1, \\ldots, x_n] \\). Что тогда верно?",
+      "q": "Лемма (Nullstellensatz): \\( K \\) — алгебраически замкнутое поле, \\( I \\trianglelefteq K[x_1, \\ldots, x_n] \\). Что тогда верно?",
       "options": [
         {
           "t": "\\( \\operatorname{Ideal}(\\operatorname{Var}(I)) = \\sqrt{I} \\)",
@@ -163,7 +208,7 @@
           "t": "\\( \\operatorname{Ideal}(\\operatorname{Var}(I)) = K[x_1, \\ldots, x_n] \\)"
         }
       ],
-      "explain": "Пример с доски: \\( I = (x^2) \\trianglelefteq K[x] \\): \\( \\operatorname{Var}(I) = \\{ p \\in K \\mid p^2 = 0 \\} = \\{ 0 \\} \\), \\( \\operatorname{Ideal}(\\operatorname{Var}(I)) = \\{ f \\mid f(0) = 0 \\} = (x) = \\sqrt{I} \\neq I \\). Алгебраическая замкнутость существенна."
+      "explain": "Пример: \\( I = (x^2) \\trianglelefteq K[x] \\): \\( \\operatorname{Var}(I) = \\{ p \\in K \\mid p^2 = 0 \\} = \\{ 0 \\} \\), \\( \\operatorname{Ideal}(\\operatorname{Var}(I)) = \\{ f \\mid f(0) = 0 \\} = (x) = \\sqrt{I} \\neq I \\). Алгебраическая замкнутость существенна."
     },
     {
       "id": "q6",
@@ -254,29 +299,62 @@
       "explain": "\\( \\varepsilon^3 = [x^3] = [0] \\), так как \\( x^3 \\in (x^3) \\); но \\( \\varepsilon^2 = [x^2] \\neq [0] \\), так как \\( x^2 ∉ (x^3) \\). Значит \\( n = 3 \\) — \\( \\varepsilon \\) нильпотент. (В \\( \\mathbb{R}[x]/(x^2) \\) минимальная степень была бы 2.)"
     },
     {
-      "id": "q11",
-      "type": "input",
-      "q": "\\( \\operatorname{Var}((x-1,\\ y)) ⊂ \\mathbb{R}^2 \\) — это одна точка \\( (a, b) \\). Впишите абсциссу \\( a \\).",
-      "accept": [
-        "1"
+      "type": "checkbox",
+      "q": "Пусть \\(I=(x-1,y)\\trianglelefteq K[x,y]\\). Отметь все верные утверждения.",
+      "options": [
+        {
+          "t": "\\(\\operatorname{Var}(I)=\\{(1,0)\\}\\).",
+          "c": true
+        },
+        {
+          "t": "\\(x-1\\in I\\).",
+          "c": true
+        },
+        {
+          "t": "\\(y\\in I\\).",
+          "c": true
+        },
+        {
+          "t": "\\((0,0)\\in\\operatorname{Var}(I)\\)."
+        }
       ],
-      "placeholder": "число",
-      "explain": "\\( (x-1,\\ y) = \\{ f \\mid f(1,0) = 0 \\} \\): многочлен \\( f \\) лежит в идеале ⇔ \\( f \\) обнуляется в \\( (1,0) \\). Само множество \\( \\operatorname{Var} \\): решения \\( x = 1 \\), \\( y = 0 \\) — точка \\( (1,0) \\), как на рисунке доски для \\( I = (x-1,y) \\)."
+      "explain": "Точка из \\(\\operatorname{Var}(I)\\) должна одновременно обращать в нуль \\(x-1\\) и \\(y\\), поэтому это ровно точка \\((1,0)\\).",
+      "id": "q11"
     },
     {
-      "id": "q12",
-      "type": "input",
-      "q": "По доске: \\( (m) \\trianglelefteq \\mathbb{Z} \\) прост ⇔ \\( m \\) — простое число. Сколько простых идеалов среди \\( (2), (3), (4), (5), (6), (7), (8), (9) \\)?",
-      "accept": [
-        "4"
+      "type": "checkbox",
+      "q": "Какие из идеалов \\((2),(3),(4),(5),(6),(7),(8),(9)\\trianglelefteq\\mathbb Z\\) являются простыми?",
+      "options": [
+        {
+          "t": "\\((2)\\).",
+          "c": true
+        },
+        {
+          "t": "\\((3)\\).",
+          "c": true
+        },
+        {
+          "t": "\\((4)\\)."
+        },
+        {
+          "t": "\\((5)\\).",
+          "c": true
+        },
+        {
+          "t": "\\((7)\\).",
+          "c": true
+        },
+        {
+          "t": "\\((9)\\)."
+        }
       ],
-      "placeholder": "число",
-      "explain": "Простые идеалы — \\( (2), (3), (5), (7) \\). Для составных \\( m \\) есть разложение: например \\( 2 \\cdot 3 = 6 \\in (6) \\), но \\( 2, 3 ∉ (6) \\); \\( 2 \\cdot 2 = 4 \\in (4) \\), но \\( 2 ∉ (4) \\) — идеал не прост."
+      "explain": "В \\(\\mathbb Z\\) идеал \\((p)\\) прост тогда и только тогда, когда \\(p\\) — простое число.",
+      "id": "q12"
     },
     {
       "id": "q13",
       "type": "match",
-      "q": "Соотнеси термин и определение с доски:",
+      "q": "Соотнеси термин и определение:",
       "left": [
         "\\( I \\trianglelefteq A \\) — простой идеал",
         "\\( I \\trianglelefteq A \\) — максимальный идеал",
@@ -300,7 +378,7 @@
     {
       "id": "q14",
       "type": "match",
-      "q": "Вычисли по определениям с доски (\\( K \\) — поле, \\( M = K^n \\)):",
+      "q": "Вычисли по определениям (\\( K \\) — поле, \\( M = K^n \\)):",
       "left": [
         "\\( \\operatorname{Var}((0)) \\)",
         "\\( \\operatorname{Var}(K[x_1, \\ldots, x_n]) \\)",

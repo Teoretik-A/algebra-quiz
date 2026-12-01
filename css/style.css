@@ -284,6 +284,9 @@ h2.section-title {
 .task-q .frac { display: inline-block; text-align: center; vertical-align: middle; margin: 0 3px; }
 .task-q .frac > span { display: block; padding: 0 4px; }
 .task-q .frac > span:first-child { border-bottom: 1.5px solid currentColor; }
+.op-table { border-collapse: collapse; margin: 10px auto 4px; text-align: center; font-size: .95em; }
+.op-table th, .op-table td { min-width: 38px; padding: 3px 8px; border: 1px solid var(--border); }
+.op-table th { background: var(--border-soft); font-weight: 700; }
 
 .task-body { margin: 10px 0; display: flex; flex-direction: column; gap: 7px; }
 
@@ -427,6 +430,27 @@ details.consp .consp-body {
 }
 details.consp .consp-body ul { margin: 6px 0 10px; padding-left: 22px; }
 details.consp .consp-body li { margin: 4px 0; }
+.legacy-summary { display: none; }
+.lecture-summary { display: grid; gap: 18px; }
+.summary-section + .summary-section { border-top: 1px solid var(--border-soft); padding-top: 18px; }
+.summary-section h2 { margin: 0 0 9px; font-size: 16px; }
+.summary-section p { margin: 7px 0; }
+.operation-list { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 12px 0 0; }
+.operation-list dt { font-weight: 700; }
+.operation-list dd { margin: 0; }
+.property-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.property-grid > div { background: var(--bg); border: 1px solid var(--border-soft); border-radius: 8px; padding: 9px 11px; }
+.structure-chain { margin: 10px 0 0; padding-left: 24px; }
+.structure-chain li { padding-left: 3px; }
+.summary-note { color: var(--muted); font-size: .94em; }
+.example-list { margin-top: 10px !important; }
+.example-list li { margin: 8px 0 !important; }
+.summary-section--compact { color: var(--muted); }
+@media (max-width: 560px) {
+  .operation-list { grid-template-columns: 1fr; gap: 3px; }
+  .operation-list dd { margin-bottom: 8px; }
+  .property-grid { grid-template-columns: 1fr; }
+}
 .consp-link { margin-top: 10px; }
 
 /* ---------- Футер ---------- */

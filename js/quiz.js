@@ -75,7 +75,7 @@
   var dataNode = $('#ex-data');
   if (!dataNode) return;
   var data = JSON.parse(dataNode.textContent);
-  var KEY = 'asq:state:v1:l' + data.num;
+  var KEY = 'asq:state:v8:l' + data.num;
 
   function loadState() {
     try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
