@@ -48,7 +48,7 @@
       // карточки + прогресс
       function progressOf(num) {
         try {
-          var s = JSON.parse(localStorage.getItem('asq:state:v1:l' + num) || '{}');
+          var s = JSON.parse(localStorage.getItem('asq:state:v8:l' + num) || '{}');
           if (!s || !s.total) return null;
           return { solved: Object.keys(s.ok || {}).length, total: s.total };
         } catch (e) { return null; }
