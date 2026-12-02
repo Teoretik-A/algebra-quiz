@@ -431,7 +431,9 @@ details.consp .consp-body {
 details.consp .consp-body ul { margin: 6px 0 10px; padding-left: 22px; }
 details.consp .consp-body li { margin: 4px 0; }
 .legacy-summary { display: none; }
-.lecture-summary { display: grid; gap: 18px; }
+.lecture-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.summary-section { min-width: 0; max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
+.summary-section .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .summary-section + .summary-section { border-top: 1px solid var(--border-soft); padding-top: 18px; }
 .summary-section h2 { margin: 0 0 9px; font-size: 16px; }
 .summary-section p { margin: 7px 0; }

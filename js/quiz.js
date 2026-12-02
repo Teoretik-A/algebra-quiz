@@ -244,12 +244,13 @@
       if (task.type === 'radio' || task.type === 'checkbox') {
         var idxs = seededShuffle(task.options.map(function (_, i) { return i; }), hashStr(data.num + ':' + task.id));
         var inputs = [];
+        var groupName = 't-' + task.id + '-' + Math.random().toString(36).slice(2);
         idxs.forEach(function (oi, idx) {
           var o = task.options[oi];
           var row = el('label', 'opt');
           var inp = document.createElement('input');
           inp.type = task.type === 'radio' ? 'radio' : 'checkbox';
-          inp.name = 't-' + task.id + '-' + Math.random().toString(36).slice(2);
+          inp.name = groupName;
           row.appendChild(inp);
           row.appendChild(el('span', 'key', KEYS[idx] || String(idx + 1)));
           row.appendChild(el('span', 'opt-text', o.t));
